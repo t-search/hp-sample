@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会社概要｜ひのき堂工務店（制作見本）</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#1f2a2e; --sub:#5b6a70; --bg:#ffffff; --soft:#f4f1ec;
+    --wood:#a8754a; --green:#2f5d50; --line:#e3e0da;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+  .sample-bar{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.05em}
+  header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .mark{width:34px;height:34px}
+  .logo b{font-size:18px;letter-spacing:.12em}
+  .logo small{display:block;font-size:10px;color:var(--sub);letter-spacing:.18em;margin-top:-4px}
+  .nav ul{display:flex;gap:20px;list-style:none;font-size:14px}
+  .nav a{color:var(--ink);text-decoration:none}
+  @media(max-width:640px){.nav{flex-wrap:wrap;gap:6px}.nav ul{gap:14px;font-size:13px;width:100%;justify-content:space-between}}
+
+  .hero{position:relative;background:var(--soft)}
+  .hero-in{max-width:1000px;margin:auto;padding:48px 18px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  @media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:30px 18px}}
+  .hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(28px,5.4vw,42px);line-height:1.45;letter-spacing:.06em}
+  .hero h1 em{font-style:normal;color:var(--green)}
+  .hero p{margin-top:14px;color:var(--sub)}
+  .btns{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
+  .btn.main{background:var(--green);color:#fff}
+  .btn.ghost{border:1px solid var(--green);color:var(--green);background:#fff}
+  .hero svg{width:100%;height:auto;border-radius:16px}
+
+  section{max-width:1000px;margin:auto;padding:56px 18px}
+  .sec-title{text-align:center;margin-bottom:30px}
+  .sec-title small{display:block;color:var(--wood);letter-spacing:.3em;font-size:12px;font-weight:700}
+  .sec-title h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:26px;letter-spacing:.1em}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:760px){.services{grid-template-columns:1fr}}
+  .svc{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
+  .svc svg{width:48px;height:48px}
+  .svc h3{font-size:18px;margin:10px 0 6px}
+  .svc p{font-size:14px;color:var(--sub)}
+
+  .works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:760px){.works{grid-template-columns:1fr}}
+  .work{border-radius:14px;overflow:hidden;background:var(--soft)}
+  .work svg{display:block;width:100%;height:auto}
+  .work div{padding:14px 16px}
+  .work .cat{font-size:11px;color:#fff;background:var(--wood);border-radius:4px;padding:1px 8px}
+  .work h3{font-size:15px;margin-top:6px}
+  .work p{font-size:13px;color:var(--sub)}
+
+  .flow{list-style:none;counter-reset:f;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  @media(max-width:760px){.flow{grid-template-columns:1fr}}
+  .flow li{counter-increment:f;background:var(--soft);border-radius:12px;padding:16px;font-size:14px;position:relative}
+  .flow li::before{content:"STEP " counter(f);display:block;color:var(--wood);font-size:11px;font-weight:700;letter-spacing:.15em}
+  .flow b{display:block;font-size:16px;margin:2px 0 4px}
+  .flow span{color:var(--sub);font-size:13px}
+
+  .voice{background:var(--soft)}
+  .voices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.voices{grid-template-columns:1fr}}
+  .v{background:#fff;border-radius:14px;padding:22px;font-size:14px}
+  .v .who{margin-top:10px;font-size:12px;color:var(--sub)}
+
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+  th{width:120px;color:var(--green)}
+
+  .contact{background:var(--green);color:#fff;text-align:center;border-radius:18px;padding:40px 20px;margin:0 18px 56px}
+  .contact h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:24px;letter-spacing:.08em}
+  .contact p{opacity:.9;margin-top:8px;font-size:14px}
+  .contact .tel{font-family:Georgia,serif;font-size:30px;margin-top:14px;letter-spacing:.05em}
+  .contact .btn{background:#fff;color:var(--green);margin-top:16px}
+  .contact-wrap{max-width:1000px;margin:auto}
+  .sample-msg{margin-top:10px;font-size:13px;background:rgba(255,255,255,.18);display:inline-block;padding:4px 12px;border-radius:6px}
+  .sample-msg[hidden]{display:none}
+
+  footer{border-top:1px solid var(--line);text-align:center;padding:24px 18px;font-size:12px;color:var(--sub);line-height:2}
+  footer a{color:var(--green)}
+</style>
+<style>
+  .page-head{background:var(--soft);text-align:center;padding:40px 18px}
+  .page-head small{color:var(--wood);letter-spacing:.3em;font-size:12px;font-weight:700}
+  .page-head h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:30px;letter-spacing:.12em}
+  .crumb{max-width:1000px;margin:auto;padding:10px 18px;font-size:12px;color:var(--sub)}
+  .crumb a{color:var(--green)}
+  .greet{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+  @media(max-width:760px){.greet{grid-template-columns:1fr}}
+  .greet svg{width:100%;max-width:200px;border-radius:14px;background:var(--soft)}
+  .greet p{margin-bottom:12px}
+  .greet .sign{text-align:right;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+  .history{list-style:none;border-left:3px solid var(--wood);padding-left:18px}
+  .history li{position:relative;padding:8px 0}
+  .history li::before{content:"";position:absolute;left:-26px;top:16px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--wood)}
+  .history b{display:inline-block;width:70px;color:var(--green)}
+  .map svg{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="sample-bar">このページは T-search の制作見本です。会社名・住所・電話番号・施工事例・お客様の声はすべて架空です。</div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 L20 6 L36 20" fill="none" stroke="#2f5d50" stroke-width="3.5" stroke-linejoin="round"/><rect x="10" y="19" width="20" height="16" fill="#a8754a"/><rect x="17" y="25" width="6" height="10" fill="#fff"/></svg>
+      <span><b>ひのき堂工務店</b><small>HINOKIDO BUILDERS</small></span>
+    </a>
+    <ul>
+      <li><a href="index.html#service">事業内容</a></li>
+      <li><a href="index.html#works">施工事例</a></li>
+      <li><a href="index.html#flow">家づくりの流れ</a></li>
+      <li><a href="company.html">会社概要</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-head"><small>COMPANY</small><h1>会社概要</h1></div>
+<div class="crumb"><a href="index.html">トップ</a> ＞ 会社概要</div>
+
+<section>
+  <div class="sec-title"><small>MESSAGE</small><h2>代表あいさつ</h2></div>
+  <div class="greet">
+    <svg viewBox="0 0 200 200" role="img" aria-label="代表のイラスト">
+      <rect width="200" height="200" fill="#f4f1ec"/>
+      <circle cx="100" cy="80" r="36" fill="#e4c3a1"/>
+      <path d="M64 70 q36 -40 72 0 q-4 -30 -36 -32 q-32 2 -36 32z" fill="#3c4a4f"/>
+      <path d="M40 200 q0 -70 60 -70 q60 0 60 70z" fill="#2f5d50"/>
+      <path d="M86 132 l14 22 l14 -22" fill="#fff"/>
+    </svg>
+    <div>
+      <p>ひのき堂工務店は 1986 年、先代が大工ひとりで始めた小さな工務店です。富士山のふもとは、冬の冷え込みと湿気が厳しい土地。その気候を知る地元の職人として、長く快適に住める家をつくってきました。</p>
+      <p>家は建てて終わりではありません。床のきしみや建具の調整のような小さな困りごとにも、すぐ伺える距離にいること。それが私たちの一番の約束です。</p>
+      <p>新築でもリフォームでも、まずはお気軽にご相談ください。</p>
+      <p class="sign">代表　〇〇 〇〇（架空）</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="sec-title"><small>PROFILE</small><h2>会社情報</h2></div>
+  <table>
+    <tr><th>会社名</th><td>ひのき堂工務店（架空）</td></tr>
+    <tr><th>所在地</th><td>静岡県富士宮市〇〇町 4-5-6（架空）</td></tr>
+    <tr><th>電話</th><td>0544-00-0000（架空）</td></tr>
+    <tr><th>創業</th><td>1986 年</td></tr>
+    <tr><th>代表</th><td>〇〇 〇〇</td></tr>
+    <tr><th>従業員</th><td>8 名（うち大工 5 名）</td></tr>
+    <tr><th>事業内容</th><td>新築住宅の設計・施工、リフォーム、耐震補強、修繕工事</td></tr>
+    <tr><th>許可・資格</th><td>建設業許可・一級建築士事務所登録など（見本のため番号は省略）</td></tr>
+    <tr><th>対応エリア</th><td>富士宮市・富士市とその周辺</td></tr>
+  </table>
+</section>
+
+<section style="padding-top:0">
+  <div class="sec-title"><small>HISTORY</small><h2>あゆみ</h2></div>
+  <ul class="history">
+    <li><b>1986 年</b>先代が富士宮市で創業</li>
+    <li><b>1998 年</b>一級建築士事務所を開設</li>
+    <li><b>2011 年</b>耐震診断・耐震補強の工事を開始</li>
+    <li><b>2019 年</b>二代目が代表に就任</li>
+    <li><b>2026 年</b>施工 300 棟を達成（架空）</li>
+  </ul>
+</section>
+
+<section style="padding-top:0" class="map">
+  <div class="sec-title"><small>ACCESS</small><h2>アクセス</h2></div>
+  <svg viewBox="0 0 400 220" role="img" aria-label="会社までの略地図">
+    <rect width="400" height="220" fill="#f7f6f2"/>
+    <rect x="0" y="100" width="400" height="30" fill="#ddd8cf"/>
+    <rect x="250" y="0" width="26" height="220" fill="#ddd8cf"/>
+    <text x="14" y="120" font-size="12" fill="#5b6a70">国道（架空）</text>
+    <rect x="40" y="150" width="90" height="44" rx="6" fill="#e6e2da"/>
+    <text x="85" y="177" font-size="12" fill="#5b6a70" text-anchor="middle">〇〇小学校</text>
+    <circle cx="315" cy="70" r="16" fill="#2f5d50"/>
+    <path d="M315 94 L305 78 L325 78 Z" fill="#2f5d50"/>
+    <text x="315" y="75" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">社</text>
+    <text x="336" y="66" font-size="13" fill="#1f2a2e" font-weight="700">ひのき堂</text>
+    <text x="336" y="82" font-size="11" fill="#5b6a70">駐車場 4 台</text>
+  </svg>
+  <p style="font-size:12px;color:var(--sub);margin-top:6px">国道の交差点を北へ 200m、左手です。（地図はイメージです）</p>
+</section>
+
+<div class="contact-wrap" id="contact">
+  <div class="contact">
+    <h2>まずはお気軽にご相談ください</h2>
+    <p>ご相談・お見積りは無料です。受付 8:00〜18:00（日曜・祝日休み）</p>
+    <div class="tel">0544-00-0000</div>
+    <a class="btn" href="#" data-sample>お問い合わせフォーム</a>
+    <p class="sample-msg" hidden>見本のため送信できません</p>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-sample]').forEach(function(b){
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    var m=b.parentNode.querySelector('.sample-msg');
+    m.hidden=false; clearTimeout(m._t); m._t=setTimeout(function(){m.hidden=true},3000);
+  });
+});
+</script>
+
+<footer>
+  © ひのき堂工務店<br>
+  このページは <a href="https://t-search.github.io/">T-search</a> の制作見本です。掲載の会社は実在しません。
+</footer>
+
+</body>
+</html>

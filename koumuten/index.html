@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ひのき堂工務店｜新築・リフォーム（制作見本）</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#1f2a2e; --sub:#5b6a70; --bg:#ffffff; --soft:#f4f1ec;
+    --wood:#a8754a; --green:#2f5d50; --line:#e3e0da;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+  .sample-bar{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.05em}
+  header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .logo .mark{width:34px;height:34px}
+  .logo b{font-size:18px;letter-spacing:.12em}
+  .logo small{display:block;font-size:10px;color:var(--sub);letter-spacing:.18em;margin-top:-4px}
+  .nav ul{display:flex;gap:20px;list-style:none;font-size:14px}
+  .nav a{color:var(--ink);text-decoration:none}
+  @media(max-width:640px){.nav{flex-wrap:wrap;gap:6px}.nav ul{gap:14px;font-size:13px;width:100%;justify-content:space-between}}
+
+  .hero{position:relative;background:var(--soft)}
+  .hero-in{max-width:1000px;margin:auto;padding:48px 18px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  @media(max-width:760px){.hero-in{grid-template-columns:1fr;padding:30px 18px}}
+  .hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(28px,5.4vw,42px);line-height:1.45;letter-spacing:.06em}
+  .hero h1 em{font-style:normal;color:var(--green)}
+  .hero p{margin-top:14px;color:var(--sub)}
+  .btns{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:700;font-size:15px}
+  .btn.main{background:var(--green);color:#fff}
+  .btn.ghost{border:1px solid var(--green);color:var(--green);background:#fff}
+  .hero svg{width:100%;height:auto;border-radius:16px}
+
+  section{max-width:1000px;margin:auto;padding:56px 18px}
+  .sec-title{text-align:center;margin-bottom:30px}
+  .sec-title small{display:block;color:var(--wood);letter-spacing:.3em;font-size:12px;font-weight:700}
+  .sec-title h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:26px;letter-spacing:.1em}
+
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:760px){.services{grid-template-columns:1fr}}
+  .svc{border:1px solid var(--line);border-radius:14px;padding:24px;background:#fff}
+  .svc svg{width:48px;height:48px}
+  .svc h3{font-size:18px;margin:10px 0 6px}
+  .svc p{font-size:14px;color:var(--sub)}
+
+  .works{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:760px){.works{grid-template-columns:1fr}}
+  .work{border-radius:14px;overflow:hidden;background:var(--soft)}
+  .work svg{display:block;width:100%;height:auto}
+  .work div{padding:14px 16px}
+  .work .cat{font-size:11px;color:#fff;background:var(--wood);border-radius:4px;padding:1px 8px}
+  .work h3{font-size:15px;margin-top:6px}
+  .work p{font-size:13px;color:var(--sub)}
+
+  .flow{list-style:none;counter-reset:f;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  @media(max-width:760px){.flow{grid-template-columns:1fr}}
+  .flow li{counter-increment:f;background:var(--soft);border-radius:12px;padding:16px;font-size:14px;position:relative}
+  .flow li::before{content:"STEP " counter(f);display:block;color:var(--wood);font-size:11px;font-weight:700;letter-spacing:.15em}
+  .flow b{display:block;font-size:16px;margin:2px 0 4px}
+  .flow span{color:var(--sub);font-size:13px}
+
+  .voice{background:var(--soft)}
+  .voices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.voices{grid-template-columns:1fr}}
+  .v{background:#fff;border-radius:14px;padding:22px;font-size:14px}
+  .v .who{margin-top:10px;font-size:12px;color:var(--sub)}
+
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+  th{width:120px;color:var(--green)}
+
+  .contact{background:var(--green);color:#fff;text-align:center;border-radius:18px;padding:40px 20px;margin:0 18px 56px}
+  .contact h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:24px;letter-spacing:.08em}
+  .contact p{opacity:.9;margin-top:8px;font-size:14px}
+  .contact .tel{font-family:Georgia,serif;font-size:30px;margin-top:14px;letter-spacing:.05em}
+  .contact .btn{background:#fff;color:var(--green);margin-top:16px}
+  .contact-wrap{max-width:1000px;margin:auto}
+  .sample-msg{margin-top:10px;font-size:13px;background:rgba(255,255,255,.18);display:inline-block;padding:4px 12px;border-radius:6px}
+  .sample-msg[hidden]{display:none}
+
+  footer{border-top:1px solid var(--line);text-align:center;padding:24px 18px;font-size:12px;color:var(--sub);line-height:2}
+  footer a{color:var(--green)}
+</style>
+</head>
+<body>
+
+<div class="sample-bar">このページは T-search の制作見本です。会社名・住所・電話番号・施工事例・お客様の声はすべて架空です。</div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 L20 6 L36 20" fill="none" stroke="#2f5d50" stroke-width="3.5" stroke-linejoin="round"/><rect x="10" y="19" width="20" height="16" fill="#a8754a"/><rect x="17" y="25" width="6" height="10" fill="#fff"/></svg>
+      <span><b>ひのき堂工務店</b><small>HINOKIDO BUILDERS</small></span>
+    </a>
+    <ul>
+      <li><a href="#service">事業内容</a></li>
+      <li><a href="#works">施工事例</a></li>
+      <li><a href="#flow">家づくりの流れ</a></li>
+      <li><a href="company.html">会社概要</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>この町で、<br><em>長く住める家</em>を。</h1>
+      <p>富士山麓で 40 年。新築から小さな修繕まで、地元の大工が責任をもって手がけます。建てたあとも、すぐ駆けつけられる距離にいることが私たちの強みです。</p>
+      <div class="btns">
+        <a class="btn main" href="#contact">無料相談のお申し込み</a>
+        <a class="btn ghost" href="#works">施工事例を見る</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 400 280" role="img" aria-label="富士山を背にした木の家のイラスト">
+      <rect width="400" height="280" fill="#dfe9e4"/>
+      <path d="M40 190 L180 60 L320 190 Z" fill="#9fb3bd"/>
+      <path d="M150 88 L180 60 L210 88 L196 96 L184 86 L174 98 L164 90 Z" fill="#fff"/>
+      <rect x="0" y="200" width="400" height="80" fill="#b9cfa8"/>
+      <!-- 家 -->
+      <path d="M180 140 L270 82 L360 140 Z" fill="#3c4a4f"/>
+      <rect x="195" y="138" width="150" height="80" fill="#c99566"/>
+      <g stroke="#a8754a" stroke-width="2">
+        <line x1="195" y1="152" x2="345" y2="152"/><line x1="195" y1="166" x2="345" y2="166"/>
+        <line x1="195" y1="180" x2="345" y2="180"/><line x1="195" y1="194" x2="345" y2="194"/><line x1="195" y1="208" x2="345" y2="208"/>
+      </g>
+      <rect x="212" y="152" width="40" height="30" fill="#f6efd9" stroke="#3c4a4f" stroke-width="3"/>
+      <line x1="232" y1="152" x2="232" y2="182" stroke="#3c4a4f" stroke-width="2"/>
+      <rect x="290" y="168" width="30" height="50" fill="#3c4a4f"/>
+      <circle cx="314" cy="194" r="2" fill="#e9c46a"/>
+      <!-- 木 -->
+      <rect x="92" y="180" width="8" height="30" fill="#7a5233"/>
+      <circle cx="96" cy="170" r="24" fill="#5f8f6b"/>
+      <circle cx="372" cy="196" r="14" fill="#5f8f6b"/>
+    </svg>
+  </div>
+</div>
+
+<section id="service">
+  <div class="sec-title"><small>SERVICE</small><h2>事業内容</h2></div>
+  <div class="services">
+    <div class="svc">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 L24 8 L42 24" fill="none" stroke="#2f5d50" stroke-width="3"/><rect x="12" y="23" width="24" height="18" fill="none" stroke="#a8754a" stroke-width="3"/></svg>
+      <h3>新築・注文住宅</h3>
+      <p>土地探しのご相談から設計、施工、お引き渡しまで。富士山麓の寒さと湿気に合わせた、木の家をご提案します。</p>
+    </div>
+    <div class="svc">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="14" width="32" height="24" rx="3" fill="none" stroke="#2f5d50" stroke-width="3"/><path d="M14 30 L22 22 L28 28 L34 20" fill="none" stroke="#a8754a" stroke-width="3"/></svg>
+      <h3>リフォーム</h3>
+      <p>キッチン・浴室・トイレの入れ替えから、間取りの変更、耐震補強、断熱の改修まで承ります。</p>
+    </div>
+    <div class="svc">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8 L40 18 L20 38 L10 38 L10 28 Z" fill="none" stroke="#2f5d50" stroke-width="3" stroke-linejoin="round"/><line x1="26" y1="12" x2="36" y2="22" stroke="#a8754a" stroke-width="3"/></svg>
+      <h3>修繕・小さな工事</h3>
+      <p>網戸の張り替え、建具の調整、雨どいの補修など、小さな困りごとも 1 件から伺います。</p>
+    </div>
+  </div>
+</section>
+
+<section id="works" style="padding-top:0">
+  <div class="sec-title"><small>WORKS</small><h2>施工事例</h2></div>
+  <div class="works">
+    <div class="work">
+      <svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="#e8dccb"/><path d="M60 90 L150 40 L240 90 Z" fill="#3c4a4f"/><rect x="75" y="88" width="150" height="70" fill="#d6b48f"/><rect x="95" y="105" width="44" height="30" fill="#f6efd9"/><rect x="170" y="110" width="30" height="48" fill="#3c4a4f"/></svg>
+      <div><span class="cat">新築</span><h3>薪ストーブのある平屋</h3><p>富士宮市・延床 28 坪。吹き抜けの居間に薪ストーブを据えました。</p></div>
+    </div>
+    <div class="work">
+      <svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="#eef1ee"/><rect x="40" y="60" width="220" height="16" fill="#3c4a4f"/><rect x="40" y="76" width="220" height="70" fill="#fff" stroke="#c7cfcc"/><rect x="60" y="90" width="60" height="40" fill="#cfdad5"/><circle cx="190" cy="110" r="18" fill="none" stroke="#a8754a" stroke-width="5"/><rect x="230" y="40" width="8" height="36" fill="#9aa5a8"/></svg>
+      <div><span class="cat">リフォーム</span><h3>対面キッチンへの入れ替え</h3><p>築 30 年の住まい。壁を抜いて、家族の顔が見える台所に。</p></div>
+    </div>
+    <div class="work">
+      <svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="#e5ebe4"/><rect x="70" y="50" width="160" height="100" fill="#c99566"/><g stroke="#3c4a4f" stroke-width="4"><line x1="70" y1="50" x2="230" y2="150"/><line x1="230" y1="50" x2="70" y2="150"/></g><rect x="70" y="50" width="160" height="100" fill="none" stroke="#3c4a4f" stroke-width="5"/></svg>
+      <div><span class="cat">耐震</span><h3>筋かいと金物の耐震補強</h3><p>耐震診断のうえ、壁の補強と基礎の補修を行いました。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow" style="padding-top:0">
+  <div class="sec-title"><small>FLOW</small><h2>家づくりの流れ</h2></div>
+  <ol class="flow">
+    <li><b>ご相談</b><span>ご希望やご予算をお聞きします（無料）</span></li>
+    <li><b>現地調査</b><span>土地や今の住まいを拝見します</span></li>
+    <li><b>プラン・お見積り</b><span>図面と費用をご提示します</span></li>
+    <li><b>ご契約・着工</b><span>工事中も現場をご案内します</span></li>
+    <li><b>お引き渡し</b><span>定期点検でその後も安心</span></li>
+  </ol>
+</section>
+
+<div class="voice">
+  <section>
+    <div class="sec-title"><small>VOICE</small><h2>お客様の声（見本）</h2></div>
+    <div class="voices">
+      <div class="v">「打ち合わせのたびに模型を作ってきてくれて、完成のイメージがよく分かりました。住んで 3 年、冬でも足元が暖かいです。」<div class="who">新築・40 代ご家族（架空の例文です）</div></div>
+      <div class="v">「台所の床がきしむのを相談したら、翌日には見に来てくれました。小さなことでも頼みやすい工務店です。」<div class="who">修繕・70 代ご夫婦（架空の例文です）</div></div>
+    </div>
+  </section>
+</div>
+
+<section id="company">
+  <div class="sec-title"><small>COMPANY</small><h2>会社概要</h2></div>
+  <p style="text-align:center;color:var(--sub)">1986 年の創業から、富士宮市・富士市とその周辺で家づくりを続けています。</p>
+  <div style="text-align:center;margin-top:18px"><a class="btn ghost" href="company.html">会社概要・代表あいさつを見る →</a></div>
+</section>
+
+<div class="contact-wrap" id="contact">
+  <div class="contact">
+    <h2>まずはお気軽にご相談ください</h2>
+    <p>ご相談・お見積りは無料です。受付 8:00〜18:00（日曜・祝日休み）</p>
+    <div class="tel">0544-00-0000</div>
+    <a class="btn" href="#" data-sample>お問い合わせフォーム</a>
+    <p class="sample-msg" hidden>見本のため送信できません</p>
+  </div>
+</div>
+<script>
+document.querySelectorAll('[data-sample]').forEach(function(b){
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    var m=b.parentNode.querySelector('.sample-msg');
+    m.hidden=false; clearTimeout(m._t); m._t=setTimeout(function(){m.hidden=true},3000);
+  });
+});
+</script>
+
+<footer>
+  © ひのき堂工務店<br>
+  このページは <a href="https://t-search.github.io/">T-search</a> の制作見本です。掲載の会社は実在しません。
+</footer>
+
+</body>
+</html>
