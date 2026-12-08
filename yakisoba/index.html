@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>やきそば処 こてや｜富士宮やきそば（制作見本）</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#2b1d14; --sub:#6b5646; --paper:#fbf5ea; --card:#fffdf8;
+    --sauce:#7a2e12; --fire:#d9541e; --nori:#3e5a2f; --line:#e7dccb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink);background:var(--paper);line-height:1.8;font-size:16px}
+  .sample-bar{background:#2b1d14;color:#fff;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.05em}
+  header{position:sticky;top:0;z-index:5;background:rgba(251,245,234,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+  .logo{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;font-size:20px;color:var(--sauce);text-decoration:none;letter-spacing:.08em}
+  .logo small{display:block;font-size:10px;color:var(--sub);letter-spacing:.2em;font-family:inherit;font-weight:400;margin-top:-4px}
+  .nav ul{display:flex;gap:18px;list-style:none;font-size:14px}
+  .nav a{color:var(--ink);text-decoration:none}
+  @media(max-width:600px){.nav ul{gap:12px;font-size:13px}}
+
+  .hero{max-width:960px;margin:auto;padding:36px 18px 28px;display:grid;gap:24px;grid-template-columns:1.1fr 1fr;align-items:center}
+  @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:24px}}
+  .hero .catch{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(30px,6vw,46px);line-height:1.35;color:var(--sauce);letter-spacing:.04em}
+  .hero p.lead{margin-top:14px;color:var(--sub)}
+  .hero .badges{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .badge{font-size:13px;border:1px solid var(--sauce);color:var(--sauce);border-radius:999px;padding:3px 12px;background:#fff}
+  .hero svg{width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(122,46,18,.15)}
+
+  section{max-width:960px;margin:auto;padding:44px 18px}
+  h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:26px;color:var(--sauce);letter-spacing:.08em;display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2 span{font-size:12px;color:var(--fire);letter-spacing:.2em;font-family:inherit}
+
+  .points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.points{grid-template-columns:1fr}}
+  .point{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .point .num{font-family:Georgia,serif;font-size:28px;color:var(--fire);line-height:1}
+  .point h3{font-size:17px;margin:8px 0 6px}
+  .point p{font-size:14px;color:var(--sub)}
+
+  .menu{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 22px}
+  .item{display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .item:last-child{border-bottom:none}
+  .item .name{font-weight:700}
+  .item .desc{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+  .item .dots{flex:1;border-bottom:1px dotted #c9b9a3;transform:translateY(-5px)}
+  .item .price{font-family:Georgia,serif;font-size:18px;white-space:nowrap}
+  .tag{font-size:11px;background:var(--fire);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+  .note{font-size:12px;color:var(--sub);margin-top:10px}
+
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.info{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+  th{width:92px;color:var(--sauce);font-weight:700;background:#fbf1e3}
+  tr:last-child th,tr:last-child td{border-bottom:none}
+  .map svg{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+  .map p{font-size:12px;color:var(--sub);margin-top:6px}
+
+  .call{display:block;text-align:center;margin-top:16px;background:var(--fire);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;font-size:17px}
+
+  .sample-msg{text-align:center;margin-top:8px;font-size:13px;color:var(--sauce)}
+  .sample-msg[hidden]{display:none}
+  footer{background:var(--ink);color:#e9dccb;text-align:center;padding:26px 18px;font-size:12px;line-height:2}
+  footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="sample-bar">このページは T-search の制作見本です。お店・住所・電話番号はすべて架空です。</div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">やきそば処 こてや<small>FUJINOMIYA YAKISOBA</small></a>
+    <ul>
+      <li><a href="#kodawari">こだわり</a></li>
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <h1 class="catch">鉄板の音が、<br>いちばんの<br>ごちそう。</h1>
+    <p class="lead">富士山のふもと、富士宮の小さな鉄板焼きの店です。コシのある蒸し麺に、肉かすとだし粉。昔ながらの富士宮やきそばを、目の前の鉄板で一皿ずつ焼き上げます。</p>
+    <div class="badges">
+      <span class="badge">持ち帰りOK</span>
+      <span class="badge">駐車場 6台</span>
+      <span class="badge">お子さま歓迎</span>
+    </div>
+  </div>
+  <!-- 鉄板と焼きそばのイラスト -->
+  <svg viewBox="0 0 400 300" role="img" aria-label="鉄板で焼ける焼きそばと富士山のイラスト">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f6d9b8"/><stop offset="1" stop-color="#fbeedd"/>
+      </linearGradient>
+    </defs>
+    <rect width="400" height="300" fill="url(#sky)"/>
+    <path d="M70 170 L200 52 L330 170 Z" fill="#8aa1b8"/>
+    <path d="M168 81 L200 52 L232 81 L218 90 L206 80 L196 92 L184 82 Z" fill="#fff"/>
+    <circle cx="330" cy="70" r="22" fill="#f2a65a" opacity=".85"/>
+    <!-- 湯気 -->
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9">
+      <path d="M150 170 q-12 -18 0 -34 q12 -16 0 -32"/>
+      <path d="M200 165 q-12 -18 0 -34 q12 -16 0 -32"/>
+      <path d="M250 170 q-12 -18 0 -34 q12 -16 0 -32"/>
+    </g>
+    <!-- 鉄板 -->
+    <rect x="30" y="200" width="340" height="70" rx="10" fill="#3a3330"/>
+    <rect x="30" y="190" width="340" height="22" rx="8" fill="#5a524d"/>
+    <!-- 焼きそば -->
+    <ellipse cx="200" cy="192" rx="120" ry="22" fill="#a4561f"/>
+    <g fill="none" stroke="#c9772f" stroke-width="4" stroke-linecap="round">
+      <path d="M100 190 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0"/>
+      <path d="M110 198 q20 -12 40 0 t40 0 t40 0 t40 0 t30 0"/>
+      <path d="M120 184 q18 -10 36 0 t36 0 t36 0 t36 0 t36 0"/>
+    </g>
+    <g fill="#7fae4a"><ellipse cx="150" cy="186" rx="10" ry="5"/><ellipse cx="230" cy="183" rx="11" ry="5"/><ellipse cx="270" cy="192" rx="9" ry="4"/></g>
+    <g fill="#e9d7b5"><circle cx="180" cy="190" r="4"/><circle cx="210" cy="194" r="3.5"/><circle cx="250" cy="187" r="4"/><circle cx="130" cy="194" r="3.5"/></g>
+    <g fill="#d64545"><rect x="196" y="178" width="10" height="4" rx="2"/><rect x="244" y="196" width="9" height="4" rx="2"/></g>
+    <!-- コテ -->
+    <rect x="300" y="150" width="8" height="44" rx="3" fill="#8b5a2b" transform="rotate(25 304 172)"/>
+    <rect x="300" y="186" width="40" height="8" rx="2" fill="#c0c4c8" transform="rotate(25 304 172)"/>
+  </svg>
+</div>
+
+<section id="kodawari">
+  <h2>こだわり <span>OUR WAY</span></h2>
+  <div class="points">
+    <div class="point"><div class="num">01</div><h3>コシのある蒸し麺</h3><p>水分が少なく、焼くほどにもっちり。鉄板で水を差しながら、麺の芯までソースをなじませます。</p></div>
+    <div class="point"><div class="num">02</div><h3>肉かすの旨み</h3><p>ラードを搾ったあとの「肉かす」をたっぷり。カリッとした歯ごたえとコクが、富士宮やきそばの決め手です。</p></div>
+    <div class="point"><div class="num">03</div><h3>仕上げのだし粉</h3><p>最後にいわしの削り粉をひと振り。ふわっと立つ香りまで、どうぞ味わってください。</p></div>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>メニュー <span>MENU</span></h2>
+  <div class="menu">
+    <div class="item"><span class="name">富士宮やきそば 並<span class="tag">定番</span><span class="desc">キャベツ・肉かす・だし粉</span></span><span class="dots"></span><span class="price">¥600</span></div>
+    <div class="item"><span class="name">富士宮やきそば 大盛<span class="desc">麺 1.5 倍</span></span><span class="dots"></span><span class="price">¥800</span></div>
+    <div class="item"><span class="name">目玉焼きのせ<span class="desc">半熟の黄身をからめて</span></span><span class="dots"></span><span class="price">¥700</span></div>
+    <div class="item"><span class="name">ミックス<span class="desc">豚肉・いか・えび入り</span></span><span class="dots"></span><span class="price">¥900</span></div>
+    <div class="item"><span class="name">お子さまやきそば<span class="desc">小盛り・ジュース付き</span></span><span class="dots"></span><span class="price">¥450</span></div>
+    <div class="item"><span class="name">ラムネ／ウーロン茶</span><span class="dots"></span><span class="price">¥150</span></div>
+  </div>
+  <p class="note">価格はすべて税込です。お持ち帰りは電話でのご注文もうけたまわります。</p>
+</section>
+
+<section id="access">
+  <h2>店舗情報 <span>ACCESS</span></h2>
+  <div class="info">
+    <div>
+      <table>
+        <tr><th>店名</th><td>やきそば処 こてや</td></tr>
+        <tr><th>住所</th><td>静岡県富士宮市〇〇町 1-2-3（架空）</td></tr>
+        <tr><th>営業時間</th><td>11:00〜15:00<br>17:00〜20:00（L.O. 19:30）</td></tr>
+        <tr><th>定休日</th><td>水曜日</td></tr>
+        <tr><th>電話</th><td>0544-00-0000（架空）</td></tr>
+        <tr><th>席数</th><td>カウンター 6 席・座敷 12 席</td></tr>
+        <tr><th>駐車場</th><td>店の前に 6 台</td></tr>
+      </table>
+      <a class="call" href="#" id="call">お電話でご注文・お問い合わせ</a>
+      <p class="sample-msg" id="callmsg" hidden>見本のため電話はかかりません</p>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 400 300" role="img" aria-label="店までの略地図">
+        <rect width="400" height="300" fill="#f7f3ec"/>
+        <rect x="0" y="130" width="400" height="34" fill="#ddd3c4"/>
+        <rect x="180" y="0" width="30" height="300" fill="#ddd3c4"/>
+        <path d="M0 40 Q120 70 400 20" stroke="#a9c7dd" stroke-width="14" fill="none"/>
+        <text x="300" y="20" font-size="12" fill="#5f87a5">〇〇川</text>
+        <text x="20" y="153" font-size="12" fill="#6b5646">県道（架空）</text>
+        <rect x="40" y="190" width="80" height="50" rx="6" fill="#e9e1d4"/>
+        <text x="80" y="220" font-size="12" fill="#6b5646" text-anchor="middle">〇〇駅</text>
+        <rect x="250" y="190" width="70" height="44" rx="6" fill="#e9e1d4"/>
+        <text x="285" y="217" font-size="12" fill="#6b5646" text-anchor="middle">公園</text>
+        <circle cx="240" cy="105" r="16" fill="#d9541e"/>
+        <path d="M240 128 L230 112 L250 112 Z" fill="#d9541e"/>
+        <text x="240" y="110" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">店</text>
+        <text x="262" y="100" font-size="13" fill="#2b1d14" font-weight="700">こてや</text>
+        <text x="262" y="117" font-size="11" fill="#6b5646">駐車場あり</text>
+      </svg>
+      <p>〇〇駅から歩いて 5 分。県道の交差点を北へ、右手すぐです。（地図はイメージです）</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © やきそば処 こてや<br>
+  このページは <a href="https://t-search.github.io/">T-search</a> の制作見本です。掲載のお店は実在しません。
+</footer>
+
+<script>
+document.getElementById('call').addEventListener('click',function(e){
+  e.preventDefault();
+  var m=document.getElementById('callmsg');
+  m.hidden=false; clearTimeout(m._t); m._t=setTimeout(function(){m.hidden=true},3000);
+});
+</script>
+</body>
+</html>
