@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>やきそば処 こてや｜富士宮やきそば（制作見本）</title>
+<title>やきそば処 ふじや｜富士宮やきそば（制作見本）</title>
 <meta name="robots" content="noindex">
 <style>
   :root{
@@ -69,20 +69,20 @@
   .hero svg{overflow:hidden}
   .zoom{transform-origin:50% 60%;animation:zoom 14s ease-in-out infinite alternate}
   @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
-  .steam path{stroke-dasharray:80;animation:steam 3.2s ease-in-out infinite}
-  .steam path:nth-child(2){animation-delay:.8s}
-  .steam path:nth-child(3){animation-delay:1.6s}
-  @keyframes steam{0%{opacity:0;transform:translateY(12px)}40%{opacity:.95}100%{opacity:0;transform:translateY(-22px)}}
+  .steam{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:steam 7.5s linear infinite}
+  .s2{animation-delay:-2.5s}
+  .s3{animation-delay:-5s}
+  @keyframes steam{0%{opacity:0;transform:translateY(26px) scale(.85,.8)}30%{opacity:.8}60%{opacity:.55}100%{opacity:0;transform:translateY(-46px) scale(1.12,1.15)}}
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
   .reveal.show{opacity:1;transform:none}
   .points .reveal:nth-child(2){transition-delay:.15s}
   .points .reveal:nth-child(3){transition-delay:.3s}
   .band{position:relative;height:300px;overflow:hidden;margin:20px 0}
-  .band .bg{position:absolute;left:0;right:0;top:-120px;height:540px;will-change:transform}
-  .band .bg svg{width:100%;height:100%;display:block}
+  .band .bg{position:absolute;left:0;right:0;top:-120px;height:540px;will-change:transform;background:url(img/fuji.jpg) 45% 24%/cover}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(40,20,10,0) 35%,rgba(40,20,10,.62) 85%)}
   .band p{position:relative;z-index:1;height:100%;box-sizing:border-box;padding-bottom:56px;display:flex;align-items:flex-end;justify-content:center;margin:0;
-    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:#fff;font-size:clamp(17px,4vw,34px);letter-spacing:.2em;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.35)}
-  @media (prefers-reduced-motion:reduce){.zoom,.steam path{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:#fff;font-size:clamp(17px,4vw,34px);letter-spacing:.2em;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.5),0 2px 14px rgba(0,0,0,.55)}
+  @media (prefers-reduced-motion:reduce){.zoom,.steam{animation:none}.s1{opacity:.6}.reveal{opacity:1;transform:none;transition:none}}
   footer{background:var(--ink);color:#e9dccb;text-align:center;padding:26px 18px;font-size:12px;line-height:2}
   footer a{color:#fff}
 </style>
@@ -93,7 +93,7 @@
 
 <header>
   <nav class="nav">
-    <a class="logo" href="#">やきそば処 こてや<small>FUJINOMIYA YAKISOBA</small></a>
+    <a class="logo" href="#">やきそば処 ふじや<small>FUJINOMIYA YAKISOBA</small></a>
     <ul>
       <li><a href="#kodawari">こだわり</a></li>
       <li><a href="#menu">メニュー</a></li>
@@ -112,39 +112,14 @@
       <span class="badge">お子さま歓迎</span>
     </div>
   </div>
-  <!-- 鉄板と焼きそばのイラスト -->
-  <svg viewBox="0 0 400 300" role="img" aria-label="鉄板で焼ける焼きそばと富士山のイラスト">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f6d9b8"/><stop offset="1" stop-color="#fbeedd"/>
-      </linearGradient>
-    </defs>
-    <g class="zoom"><rect width="400" height="300" fill="url(#sky)"/>
-    <path d="M70 170 L200 52 L330 170 Z" fill="#8aa1b8"/>
-    <path d="M168 81 L200 52 L232 81 L218 90 L206 80 L196 92 L184 82 Z" fill="#fff"/>
-    <circle cx="330" cy="70" r="22" fill="#f2a65a" opacity=".85"/>
-    <!-- 湯気 -->
-    <g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
-      <path d="M150 170 q-12 -18 0 -34 q12 -16 0 -32"/>
-      <path d="M200 165 q-12 -18 0 -34 q12 -16 0 -32"/>
-      <path d="M250 170 q-12 -18 0 -34 q12 -16 0 -32"/>
-    </g>
-    <!-- 鉄板 -->
-    <rect x="30" y="200" width="340" height="70" rx="10" fill="#3a3330"/>
-    <rect x="30" y="190" width="340" height="22" rx="8" fill="#5a524d"/>
-    <!-- 焼きそば -->
-    <ellipse cx="200" cy="192" rx="120" ry="22" fill="#a4561f"/>
-    <g fill="none" stroke="#c9772f" stroke-width="4" stroke-linecap="round">
-      <path d="M100 190 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0"/>
-      <path d="M110 198 q20 -12 40 0 t40 0 t40 0 t40 0 t30 0"/>
-      <path d="M120 184 q18 -10 36 0 t36 0 t36 0 t36 0 t36 0"/>
-    </g>
-    <g fill="#7fae4a"><ellipse cx="150" cy="186" rx="10" ry="5"/><ellipse cx="230" cy="183" rx="11" ry="5"/><ellipse cx="270" cy="192" rx="9" ry="4"/></g>
-    <g fill="#e9d7b5"><circle cx="180" cy="190" r="4"/><circle cx="210" cy="194" r="3.5"/><circle cx="250" cy="187" r="4"/><circle cx="130" cy="194" r="3.5"/></g>
-    <g fill="#d64545"><rect x="196" y="178" width="10" height="4" rx="2"/><rect x="244" y="196" width="9" height="4" rx="2"/></g>
-    <!-- コテ -->
-    <rect x="300" y="150" width="8" height="44" rx="3" fill="#8b5a2b" transform="rotate(25 304 172)"/>
-    <rect x="300" y="186" width="40" height="8" rx="2" fill="#c0c4c8" transform="rotate(25 304 172)"/>
+  <!-- 焼きそばの写真と湯気 -->
+  <!-- 写真は Unsplash（Unsplash ライセンス）。焼きそば：Kouji Tsuru（_IS1SbB0vpI）、カウンター：Jonathon Nielsen（YeDV8VleuOs）を合成。湯気は自作 -->
+  <svg viewBox="0 0 400 300" role="img" aria-label="店のカウンターに置かれた、湯気の立つ焼きそば">
+    <g class="zoom">
+      <image href="img/yakisoba.jpg" width="400" height="300" preserveAspectRatio="xMidYMid slice"/>
+      <image class="steam s1" href="img/steam2.webp" x="62" y="38" width="250" height="210" preserveAspectRatio="none"/>
+      <image class="steam s2" href="img/steam1.webp" x="95" y="38" width="250" height="210" preserveAspectRatio="none"/>
+      <image class="steam s3" href="img/steam2.webp" x="78" y="38" width="250" height="210" preserveAspectRatio="none"/>
     </g>
   </svg>
 </div>
@@ -159,15 +134,8 @@
 </section>
 
 <div class="band" aria-hidden="true">
-  <div class="bg" id="pbg">
-    <svg viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice">
-      <defs><linearGradient id="ev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a4f"/><stop offset=".6" stop-color="#f3c28d"/><stop offset="1" stop-color="#7a2e12"/></linearGradient></defs>
-      <rect width="1200" height="540" fill="url(#ev)"/>
-      <path d="M240 480 L600 215 L960 480 Z" fill="#6f5a6e"/>
-      <path d="M540 259 L600 215 L660 259 L634 274 L614 260 L596 280 L574 264 Z" fill="#fbeedd"/>
-      <path d="M0 470 Q300 430 600 462 T1200 455 V540 H0 Z" fill="#4a2414"/>
-    </svg>
-  </div>
+  <!-- 写真は Unsplash：Nicholas Turner（rNdrrl9n4Tk） -->
+  <div class="bg" id="pbg"></div>
   <p>富士山のふもとから、一皿ずつ。</p>
 </div>
 
@@ -189,7 +157,7 @@
   <div class="info reveal">
     <div>
       <table>
-        <tr><th>店名</th><td>やきそば処 こてや</td></tr>
+        <tr><th>店名</th><td>やきそば処 ふじや</td></tr>
         <tr><th>住所</th><td>静岡県富士宮市〇〇町 1-2-3（架空）</td></tr>
         <tr><th>営業時間</th><td>11:00〜15:00<br>17:00〜20:00（L.O. 19:30）</td></tr>
         <tr><th>定休日</th><td>水曜日</td></tr>
@@ -215,7 +183,7 @@
         <circle cx="240" cy="105" r="16" fill="#d9541e"/>
         <path d="M240 128 L230 112 L250 112 Z" fill="#d9541e"/>
         <text x="240" y="110" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">店</text>
-        <text x="262" y="100" font-size="13" fill="#2b1d14" font-weight="700">こてや</text>
+        <text x="262" y="100" font-size="13" fill="#2b1d14" font-weight="700">ふじや</text>
         <text x="262" y="117" font-size="11" fill="#6b5646">駐車場あり</text>
       </svg>
       <p>〇〇駅から歩いて 5 分。県道の交差点を北へ、右手すぐです。（地図はイメージです）</p>
@@ -224,7 +192,7 @@
 </section>
 
 <footer>
-  © やきそば処 こてや<br>
+  © やきそば処 ふじや<br>
   このページは <a href="https://t-search.github.io/">T-search</a> の制作見本です。掲載のお店は実在しません。
 </footer>
 
