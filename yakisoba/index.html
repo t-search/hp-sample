@@ -19,7 +19,7 @@
   .logo small{display:block;font-size:10px;color:var(--sub);letter-spacing:.2em;font-family:inherit;font-weight:400;margin-top:-4px}
   .nav ul{display:flex;gap:18px;list-style:none;font-size:14px}
   .nav a{color:var(--ink);text-decoration:none}
-  @media(max-width:600px){.nav ul{gap:12px;font-size:13px}}
+  @media(max-width:600px){.nav{padding:10px 14px}.logo{font-size:17px}.logo,.nav a{white-space:nowrap}.nav ul{gap:10px;font-size:12px}}
 
   .hero{max-width:960px;margin:auto;padding:36px 18px 28px;display:grid;gap:24px;grid-template-columns:1.1fr 1fr;align-items:center}
   @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:24px}}
@@ -64,6 +64,25 @@
 
   .sample-msg{text-align:center;margin-top:8px;font-size:13px;color:var(--sauce)}
   .sample-msg[hidden]{display:none}
+
+  /* ---- 動き ---- */
+  .hero svg{overflow:hidden}
+  .zoom{transform-origin:50% 60%;animation:zoom 14s ease-in-out infinite alternate}
+  @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+  .steam path{stroke-dasharray:80;animation:steam 3.2s ease-in-out infinite}
+  .steam path:nth-child(2){animation-delay:.8s}
+  .steam path:nth-child(3){animation-delay:1.6s}
+  @keyframes steam{0%{opacity:0;transform:translateY(12px)}40%{opacity:.95}100%{opacity:0;transform:translateY(-22px)}}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.show{opacity:1;transform:none}
+  .points .reveal:nth-child(2){transition-delay:.15s}
+  .points .reveal:nth-child(3){transition-delay:.3s}
+  .band{position:relative;height:300px;overflow:hidden;margin:20px 0}
+  .band .bg{position:absolute;left:0;right:0;top:-120px;height:540px;will-change:transform}
+  .band .bg svg{width:100%;height:100%;display:block}
+  .band p{position:relative;z-index:1;height:100%;box-sizing:border-box;padding-bottom:56px;display:flex;align-items:flex-end;justify-content:center;margin:0;
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:#fff;font-size:clamp(17px,4vw,34px);letter-spacing:.2em;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+  @media (prefers-reduced-motion:reduce){.zoom,.steam path{animation:none}.reveal{opacity:1;transform:none;transition:none}}
   footer{background:var(--ink);color:#e9dccb;text-align:center;padding:26px 18px;font-size:12px;line-height:2}
   footer a{color:#fff}
 </style>
@@ -100,12 +119,12 @@
         <stop offset="0" stop-color="#f6d9b8"/><stop offset="1" stop-color="#fbeedd"/>
       </linearGradient>
     </defs>
-    <rect width="400" height="300" fill="url(#sky)"/>
+    <g class="zoom"><rect width="400" height="300" fill="url(#sky)"/>
     <path d="M70 170 L200 52 L330 170 Z" fill="#8aa1b8"/>
     <path d="M168 81 L200 52 L232 81 L218 90 L206 80 L196 92 L184 82 Z" fill="#fff"/>
     <circle cx="330" cy="70" r="22" fill="#f2a65a" opacity=".85"/>
     <!-- 湯気 -->
-    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9">
+    <g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
       <path d="M150 170 q-12 -18 0 -34 q12 -16 0 -32"/>
       <path d="M200 165 q-12 -18 0 -34 q12 -16 0 -32"/>
       <path d="M250 170 q-12 -18 0 -34 q12 -16 0 -32"/>
@@ -126,21 +145,35 @@
     <!-- コテ -->
     <rect x="300" y="150" width="8" height="44" rx="3" fill="#8b5a2b" transform="rotate(25 304 172)"/>
     <rect x="300" y="186" width="40" height="8" rx="2" fill="#c0c4c8" transform="rotate(25 304 172)"/>
+    </g>
   </svg>
 </div>
 
 <section id="kodawari">
-  <h2>こだわり <span>OUR WAY</span></h2>
+  <h2 class="reveal">こだわり <span>OUR WAY</span></h2>
   <div class="points">
-    <div class="point"><div class="num">01</div><h3>コシのある蒸し麺</h3><p>水分が少なく、焼くほどにもっちり。鉄板で水を差しながら、麺の芯までソースをなじませます。</p></div>
-    <div class="point"><div class="num">02</div><h3>肉かすの旨み</h3><p>ラードを搾ったあとの「肉かす」をたっぷり。カリッとした歯ごたえとコクが、富士宮やきそばの決め手です。</p></div>
-    <div class="point"><div class="num">03</div><h3>仕上げのだし粉</h3><p>最後にいわしの削り粉をひと振り。ふわっと立つ香りまで、どうぞ味わってください。</p></div>
+    <div class="point reveal"><div class="num">01</div><h3>コシのある蒸し麺</h3><p>水分が少なく、焼くほどにもっちり。鉄板で水を差しながら、麺の芯までソースをなじませます。</p></div>
+    <div class="point reveal"><div class="num">02</div><h3>肉かすの旨み</h3><p>ラードを搾ったあとの「肉かす」をたっぷり。カリッとした歯ごたえとコクが、富士宮やきそばの決め手です。</p></div>
+    <div class="point reveal"><div class="num">03</div><h3>仕上げのだし粉</h3><p>最後にいわしの削り粉をひと振り。ふわっと立つ香りまで、どうぞ味わってください。</p></div>
   </div>
 </section>
 
+<div class="band" aria-hidden="true">
+  <div class="bg" id="pbg">
+    <svg viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="ev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e98a4f"/><stop offset=".6" stop-color="#f3c28d"/><stop offset="1" stop-color="#7a2e12"/></linearGradient></defs>
+      <rect width="1200" height="540" fill="url(#ev)"/>
+      <path d="M240 480 L600 215 L960 480 Z" fill="#6f5a6e"/>
+      <path d="M540 259 L600 215 L660 259 L634 274 L614 260 L596 280 L574 264 Z" fill="#fbeedd"/>
+      <path d="M0 470 Q300 430 600 462 T1200 455 V540 H0 Z" fill="#4a2414"/>
+    </svg>
+  </div>
+  <p>富士山のふもとから、一皿ずつ。</p>
+</div>
+
 <section id="menu">
-  <h2>メニュー <span>MENU</span></h2>
-  <div class="menu">
+  <h2 class="reveal">メニュー <span>MENU</span></h2>
+  <div class="menu reveal">
     <div class="item"><span class="name">富士宮やきそば 並<span class="tag">定番</span><span class="desc">キャベツ・肉かす・だし粉</span></span><span class="dots"></span><span class="price">¥600</span></div>
     <div class="item"><span class="name">富士宮やきそば 大盛<span class="desc">麺 1.5 倍</span></span><span class="dots"></span><span class="price">¥800</span></div>
     <div class="item"><span class="name">目玉焼きのせ<span class="desc">半熟の黄身をからめて</span></span><span class="dots"></span><span class="price">¥700</span></div>
@@ -152,8 +185,8 @@
 </section>
 
 <section id="access">
-  <h2>店舗情報 <span>ACCESS</span></h2>
-  <div class="info">
+  <h2 class="reveal">店舗情報 <span>ACCESS</span></h2>
+  <div class="info reveal">
     <div>
       <table>
         <tr><th>店名</th><td>やきそば処 こてや</td></tr>
@@ -195,6 +228,21 @@
   このページは <a href="https://t-search.github.io/">T-search</a> の制作見本です。掲載のお店は実在しません。
 </footer>
 
+<script>
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}});},{threshold:.15});
+    els.forEach(function(el){io.observe(el);});
+  }else{els.forEach(function(el){el.classList.add('show');});}
+  var bg=document.getElementById('pbg');
+  if(bg && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var band=bg.parentNode;
+    function move(){var r=band.getBoundingClientRect();var p=(innerHeight-r.top)/(innerHeight+r.height);p=Math.max(0,Math.min(1,p));bg.style.transform='translateY('+(p*240-120)+'px)';}
+    addEventListener('scroll',move,{passive:true});move();
+  }
+})();
+</script>
 <script>
 document.getElementById('call').addEventListener('click',function(e){
   e.preventDefault();
